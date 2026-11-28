@@ -8,10 +8,10 @@
   --accent: light-dark(#1d4ed8, #3b82f6);
   --accent-soft: light-dark(rgba(29, 78, 216, 0.11), rgba(59, 130, 246, 0.18));
 
-  /* Liquid Glass Tokens */
-  --glass-bg: light-dark(rgba(255, 255, 255, 0.56), rgba(20, 25, 40, 0.58));
-  --glass-inner: light-dark(rgba(255, 255, 255, 0.68), rgba(28, 35, 56, 0.66));
-  --glass-pill: light-dark(rgba(255, 255, 255, 0.62), rgba(28, 34, 54, 0.62));
+  /* Liquid Glass Tokens (Neutral frosted glass, no blue tint) */
+  --glass-bg: light-dark(rgba(255, 255, 255, 0.72), rgba(18, 20, 26, 0.72));
+  --glass-inner: light-dark(rgba(255, 255, 255, 0.78), rgba(24, 27, 36, 0.74));
+  --glass-pill: light-dark(rgba(255, 255, 255, 0.74), rgba(24, 27, 36, 0.74));
   --glass-border: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.14));
   --glass-highlight: light-dark(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.16));
   --border-subtle: light-dark(rgba(16, 19, 28, 0.09), rgba(255, 255, 255, 0.1));

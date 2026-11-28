@@ -36,9 +36,10 @@
     }
     const resolved = scheme === 'light' || scheme === 'dark' ? scheme : getSystemScheme();
     const bgHex = resolved === 'dark' ? '#0b0e17' : '#eff2f8';
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-      m.setAttribute('content', bgHex);
-    });
+    const themeMeta = document.getElementById('theme-color-meta');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', bgHex);
+    }
   };
 
   // Sync browser status-bar theme-color on initial load
