@@ -1,0 +1,17 @@
+{
+  "name": "Anand Kumar — Portfolio",
+  "short_name": "Anand Kumar",
+  "description": "Portfolio of Anand Kumar — B.Tech CSE Student at Amity University Gwalior, Top 100 @ Startup Flight '25, builder of Gantavya Smart City.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e17",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "assets/avatar.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

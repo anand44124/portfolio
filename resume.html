@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anand Kumar — Resume</title>
+  <link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #1d4ed8;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: #f3f4f6;
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 44px 48px;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px -12px rgba(0,0,0,0.1);
+    }
+    header {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    section { margin-bottom: 22px; }
+    h2 {
+      margin: 0 0 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    h3 { margin: 0 0 3px; font-size: 1rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; }
+    p, ul { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    ul { padding-left: 18px; }
+    li + li { margin-top: 4px; }
+    .item + .item { margin-top: 14px; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; padding: 0; border-radius: 0; }
+    }
+    @media (max-width: 600px) {
+      .sheet { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn">&larr; Back to Portfolio</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <article class="sheet">
+    <header>
+      <h1>Anand Kumar</h1>
+      <p class="subtitle">B.Tech CSE (2nd Year) &middot; Aspiring Software Engineer</p>
+      <div class="links">
+        <span>Gwalior, Madhya Pradesh, India</span>
+        <a href="mailto:aviy5097@gmail.com">aviy5097@gmail.com</a>
+        <a href="https://github.com/anand44124" target="_blank" rel="noopener noreferrer">github.com/anand44124</a>
+        <a href="https://www.linkedin.com/in/anand-kumar-cse/" target="_blank" rel="noopener noreferrer">linkedin.com/in/anand-kumar-cse</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        2nd-year B.Tech Computer Science &amp; Engineering undergraduate at Amity University Gwalior
+        focused on full-stack web engineering, AI-assisted civic software, and core CS fundamentals
+        (C++, Python, DBMS, TypeScript).
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <h3>Gantavya (गंतव्य) — Smart City Civic Governance &amp; Mobility Platform</h3>
+        <p class="meta">React &middot; TypeScript &middot; Vite &middot; FastAPI (Python) &middot; Google Gemini 2.5 AI Vision</p>
+        <ul>
+          <li>Built a unified civic reporting and dispatch platform for Smart India Hackathon (SIH 2026).</li>
+          <li>Integrated multimodal AI vision verification for automated hazard classification and Haversine spatial clustering (&le;30m).</li>
+          <li>Implemented three role-based workflows: Citizen PWA, Admin SLA Command Deck, and Field Worker Cockpit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Achievements &amp; Recognition</h2>
+      <div class="item">
+        <ul>
+          <li><strong>Smart India Hackathon (SIH 2026):</strong> Internal Hackathon participant at Amity University Gwalior.</li>
+          <li><strong>Startup Flight '25:</strong> Selected among Top 100 student startup teams.</li>
+          <li><strong>Engineer's Day Digital Poster Making:</strong> 2nd Prize Winner at Amity University Gwalior.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <p>
+        <strong>Languages:</strong> C++, Python, TypeScript, JavaScript, SQL &nbsp;&middot;&nbsp;
+        <strong>Frameworks &amp; AI:</strong> React, Vite, FastAPI, Gemini AI Vision, HTML5/CSS3 &nbsp;&middot;&nbsp;
+        <strong>Core CS:</strong> DBMS, Data Structures &amp; Algorithms, OOP, Git &amp; GitHub
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <h3>B.Tech in Computer Science &amp; Engineering</h3>
+      <p class="meta">Amity University Gwalior &middot; 2025 — 2029 (2nd Year)</p>
+    </section>
+  </article>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Anand Kumar | B.Tech CSE &amp; Aspiring Software Engineer</title>
+  <link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="Portfolio of Anand Kumar — B.Tech CSE Student at Amity University Gwalior, Top 100 @ Startup Flight '25, builder of Gantavya Smart City.">
+
+  <!-- Social Share Preview (Open Graph & Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anand Kumar | B.Tech CSE &amp; Aspiring Software Engineer">
+  <meta property="og:description" content="B.Tech CSE @ Amity University Gwalior · Top 100 @ Startup Flight '25 · Builder of Gantavya Smart City (SIH 2026).">
+  <meta property="og:url" content="https://anand44124.github.io/portfolio/">
+  <meta property="og:image" content="https://anand44124.github.io/portfolio/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anand Kumar | B.Tech CSE &amp; Aspiring Software Engineer">
+  <meta name="twitter:description" content="B.Tech CSE @ Amity University Gwalior · Top 100 @ Startup Flight '25 · Builder of Gantavya Smart City (SIH 2026).">
+  <meta name="twitter:image" content="https://anand44124.github.io/portfolio/assets/avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Ambient Liquid Glass Backdrop Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Centered Liquid Glass Nav (Always visible) -->
+  <nav aria-label="Primary" class="floating-nav glass-surface is-visible" id="floating-nav">
+    <a href="#top" class="floating-brand" aria-label="Anand Kumar — Back to top">
+      <img src="assets/avatar.jpg" alt="" class="floating-brand-img">
+    </a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+      <span class="icon-moon" aria-hidden="true">&#9790;</span>
+      <span class="icon-sun" aria-hidden="true">&#9728;</span>
+    </button>
+  </nav>
+
+  <!-- Hero / Starting Station (3D Hanging ID Badge + Oversized Display Name) -->
+  <header class="hero" id="top">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+
+    <div class="hero-top">
+      <div class="hero-intro">
+        <p class="hero-tagline">Meet the engineer<br> behind the code.</p>
+      </div>
+
+      <div class="hero-meta">
+        <p class="hero-bio">
+          B.Tech CSE @ <strong>Amity University Gwalior</strong>.
+          Building full-stack &amp; AI software with C++, Python, TypeScript &amp; DBMS.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dynamic Full-Height Lanyard anchored to top edge of hero -->
+    <svg class="lanyard-svg" id="lanyard-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#11131c"/>
+          <stop offset="50%" stop-color="#2c3244"/>
+          <stop offset="100%" stop-color="#11131c"/>
+        </linearGradient>
+      </defs>
+      <path id="lanyard-shadow-left" d="M 0 0 L 0 0" fill="none" stroke="rgba(17,19,26,0.14)" stroke-width="22" stroke-linecap="round"/>
+      <path id="lanyard-shadow-right" d="M 0 0 L 0 0" fill="none" stroke="rgba(17,19,26,0.14)" stroke-width="22" stroke-linecap="round"/>
+      <path id="lanyard-left" d="M 0 0 L 0 0" fill="none" stroke="url(#strapGrad)" stroke-width="18" stroke-linecap="round"/>
+      <path id="lanyard-right" d="M 0 0 L 0 0" fill="none" stroke="url(#strapGrad)" stroke-width="18" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Interactive 3D Lanyard & ID Badge Stage -->
+    <div class="badge-stage" aria-label="Interactive 3D ID Badge">
+      <div class="badge-rig" id="badge-rig">
+        <div class="badge-clip" id="badge-clip" aria-hidden="true">
+          <div class="clip-ring"></div>
+          <div class="clip-clasp"></div>
+        </div>
+
+        <div
+          class="id-card"
+          id="id-card"
+          role="group"
+          aria-label="Anand Kumar Interactive ID Badge"
+        >
+          <!-- Front Face -->
+          <div class="id-face id-front">
+            <span class="card-glare" aria-hidden="true"></span>
+            <span class="card-slot" aria-hidden="true"></span>
+            <span class="card-header">
+              <span class="card-org">AMITY CSE</span>
+              <span class="card-year">2025—29</span>
+            </span>
+
+            <span class="card-avatar-wrap">
+              <img src="assets/avatar.jpg" alt="Anand Kumar" class="card-avatar">
+            </span>
+
+            <span class="card-identity">
+              <span class="card-name">Anand Kumar</span>
+              <span class="card-role">Aspiring Software Engineer</span>
+            </span>
+
+            <span class="card-tags">
+              <span>C++</span>
+              <span>Python</span>
+              <span>TypeScript</span>
+              <span>DBMS</span>
+            </span>
+
+            <span class="card-footer">
+              <span>GWALIOR, IN</span>
+              <button type="button" class="card-flip-btn" data-flip-badge aria-pressed="false">Flip &orarr;</button>
+            </span>
+          </div>
+
+          <!-- Back Face -->
+          <div class="id-face id-back">
+            <span class="card-glare" aria-hidden="true"></span>
+            <span class="card-slot" aria-hidden="true"></span>
+            <span class="card-header">
+              <span class="card-org">CONTACT PASS</span>
+              <span class="card-year">VERIFIED</span>
+            </span>
+
+            <a
+              href="https://www.linkedin.com/in/anand-kumar-cse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="back-qr-box"
+              aria-label="Open Anand Kumar LinkedIn profile"
+            >
+              <img src="assets/linkedin-qr.svg" alt="" class="qr-svg" aria-hidden="true">
+            </a>
+
+            <div class="back-details">
+              <a href="https://github.com/anand44124" target="_blank" rel="noopener noreferrer" class="back-link">
+                github.com/anand44124 &nearr;
+              </a>
+              <a href="https://www.linkedin.com/in/anand-kumar-cse/" target="_blank" rel="noopener noreferrer" class="back-link">
+                linkedin.com/in/anand-kumar-cse &nearr;
+              </a>
+            </div>
+
+            <span class="card-footer">
+              <span>TOP 100 &middot; STARTUP FLIGHT '25</span>
+              <button type="button" class="card-flip-btn" data-flip-badge aria-pressed="false">Front &orarr;</button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p class="badge-hint" aria-hidden="true">Swinging live &middot; Drag to throw &middot; Click to flip</p>
+    </div>
+
+    <!-- Oversized Muted Periwinkle Display Typography (Hero Anchor) -->
+    <div class="hero-bottom">
+      <div class="hero-wordmark-wrap">
+        <img src="assets/anand-character.png" alt="" class="hero-character" aria-hidden="true">
+        <h1 class="hero-wordmark">Anand Kumar</h1>
+      </div>
+      <a href="#main-content" class="scroll-cue glass-pill">
+        Scroll to explore <span aria-hidden="true">&darr;</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Normal Portfolio Content Below (Always Crisp & Visible) -->
+  <main id="main-content" tabindex="-1">
+    <!-- About / Currently -->
+    <section id="about" class="section about-section">
+      <div class="section-header">
+        <p class="section-kicker">00 / About Me</p>
+        <h2>Engineering with curiosity &amp; intent.</h2>
+      </div>
+      <p class="about-lead">
+        I'm a 2nd-year B.Tech Computer Science &amp; Engineering student at
+        <strong>Amity University Gwalior</strong> who enjoys turning real-world civic and everyday
+        problems into fast, practical software. Whether it's designing low-level logic in C++ or
+        shipping full-stack AI web platforms in TypeScript and FastAPI, I love building things people
+        can actually use.
+      </p>
+      <div class="currently-grid">
+        <div class="currently-item">
+          <span class="currently-label">Currently Building</span>
+          <span class="currently-value">Gantavya Smart City (SIH 2026)</span>
+        </div>
+        <div class="currently-item">
+          <span class="currently-label">Sharpening</span>
+          <span class="currently-value">DSA in C++ &amp; DBMS Architecture</span>
+        </div>
+        <div class="currently-item">
+          <span class="currently-label">Open To</span>
+          <span class="currently-value">SWE Internships &amp; Hackathons</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="section">
+      <div class="section-header">
+        <p class="section-kicker">01 / Selected Work</p>
+        <h2>Featured Projects</h2>
+      </div>
+
+      <article class="project-featured">
+        <div class="project-featured-body">
+          <div class="project-badges">
+            <span class="pill pill-accent">Smart India Hackathon 2026</span>
+            <span class="pill">TypeScript &middot; React &middot; FastAPI</span>
+          </div>
+          <h3>Gantavya (गंतव्य) — Smart City Civic Governance &amp; Mobility Platform</h3>
+          <p class="project-summary">
+            A unified civic governance and citizen mobility platform bridging complaint reporting and
+            municipal ground action using real-time AI vision verification (Google Gemini 2.5),
+            geospatial duplicate clustering, SLA-driven worker dispatch, and a civic rewards wallet.
+          </p>
+          <ul class="project-highlights">
+            <li>Multimodal AI hazard classification for potholes, sanitation, streetlights &amp; water leaks</li>
+            <li>Haversine spatial clustering (&le;30m) + Human-in-the-Loop Admin SLA Command Deck</li>
+            <li>3 role-based workflows: Citizen PWA, Admin GIS Heatmap, and Field Worker Cockpit</li>
+          </ul>
+          <div class="project-actions">
+            <a href="https://gantavya-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Live Portal <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a href="https://github.com/anand44124/gantavya-smart-city" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              View on GitHub <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-featured-preview">
+          <div class="preview-window glass-inner">
+            <div class="preview-bar">
+              <span></span><span></span><span></span>
+              <span class="preview-url">gantavya-portal.vercel.app</span>
+            </div>
+
+            <div class="workflow-tabs" role="tablist" aria-label="Gantavya workflow views">
+              <button type="button" role="tab" aria-selected="true" class="wf-tab is-active" data-wf="citizen">Citizen</button>
+              <button type="button" role="tab" aria-selected="false" class="wf-tab" data-wf="admin">Admin</button>
+              <button type="button" role="tab" aria-selected="false" class="wf-tab" data-wf="worker">Worker</button>
+            </div>
+
+            <div class="wf-panel" id="wf-panel">
+              <div class="wf-badge">Citizen PWA &amp; Rewards</div>
+              <p class="wf-desc">AI Vision photo reporting, 8-language voice assistant, scannable transit pass wallet &amp; +50 civic points per verified report.</p>
+            </div>
+
+            <div class="preview-grid">
+              <div class="preview-tile tile-dark">
+                <span class="tile-label">AI Vision</span>
+                <span class="tile-value">Gemini 2.5</span>
+              </div>
+              <div class="preview-tile tile-accent">
+                <span class="tile-label">Clustering</span>
+                <span class="tile-value">&le; 30m GIS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <span class="card-index">02</span>
+          <h3>Startup Flight '25 — Top 100</h3>
+          <p>
+            Selected among the Top 100 teams at Startup Flight '25, pitching a scalable technology
+            solution from ideation to product architecture.
+          </p>
+          <span class="card-meta">Entrepreneurship &middot; Product Strategy</span>
+        </article>
+
+        <article class="project-card">
+          <span class="card-index">03</span>
+          <h3>ISRO &amp; Space Expo Digital Poster</h3>
+          <p>
+            Awarded 2nd Prize in the Engineer's Day Digital Poster Making Competition at Amity
+            University Gwalior, celebrating India's space journey from Chandrayaan to Gaganyaan.
+          </p>
+          <span class="card-meta">Visual Design &middot; 2nd Prize Winner</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Achievements & Recognition -->
+    <section id="achievements" class="section">
+      <div class="section-header">
+        <p class="section-kicker">02 / Milestones</p>
+        <h2>Achievements &amp; Recognition</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-year">2026</span>
+          <div class="timeline-content">
+            <div class="timeline-row">
+              <div>
+                <h3>Smart India Hackathon (SIH 2026) — Internal Hackathon</h3>
+                <p>Amity University Gwalior &middot; Built and presented Gantavya Smart City platform.</p>
+              </div>
+              <button type="button" class="proof-btn glass-pill" data-proof="sih">
+                View Photos (2)
+              </button>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <div class="timeline-content">
+            <div class="timeline-row">
+              <div>
+                <h3>Top 100 Finalist — Startup Flight '25</h3>
+                <p>Recognized in the Top 100 student startup teams by UNUP, NSSC, Vietjet Air &amp; Amity Innovation Incubator.</p>
+              </div>
+              <button type="button" class="proof-btn glass-pill" data-proof="startup">
+                View Certificates (2)
+              </button>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <div class="timeline-content">
+            <h3>2nd Prize — Engineer's Day Digital Poster Making</h3>
+            <p>Amity University Gwalior &middot; Space &amp; ISRO Expo themed digital design.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Skills & Education -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <p class="section-kicker">03 / Capabilities</p>
+        <h2>Skills &amp; Education</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Technical Stack</h3>
+          <div class="skill-chips">
+            <span class="skill-chip">C++</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">TypeScript</span>
+            <span class="skill-chip">JavaScript</span>
+            <span class="skill-chip">React</span>
+            <span class="skill-chip">FastAPI</span>
+            <span class="skill-chip">DBMS &amp; SQL</span>
+            <span class="skill-chip">Gemini AI Vision</span>
+            <span class="skill-chip">HTML5 &amp; CSS3</span>
+            <span class="skill-chip">DSA &amp; OOP</span>
+            <span class="skill-chip">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Education</h3>
+          <p class="edu-degree">B.Tech in Computer Science &amp; Engineering</p>
+          <p class="edu-school">Amity University Gwalior &middot; Madhya Pradesh, India</p>
+          <p class="edu-meta">2nd Year Undergraduate &middot; Aspiring Software Engineer</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-contact">
+      <div class="contact-card">
+        <div>
+          <p class="section-kicker">04 / Get in Touch</p>
+          <h2>Let's build something impactful.</h2>
+          <p class="contact-copy">
+            Open to software engineering internships, hackathon collaborations, and full-stack projects.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="resume.html" class="btn btn-primary">
+            View Resume <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="mailto:aviy5097@gmail.com" class="btn btn-secondary">
+            Email Me
+          </a>
+          <a href="https://www.linkedin.com/in/anand-kumar-cse/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            LinkedIn <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://github.com/anand44124" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            GitHub <span aria-hidden="true">&nearr;</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="copy-linkedin-btn">
+            Copy LinkedIn
+          </button>
+        </div>
+        <p id="copy-status" class="copy-status visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Anand Kumar &middot; Gwalior, India</p>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <!-- On-Demand Proof / Certificate Lightbox Dialog -->
+  <dialog id="proof-dialog" class="proof-dialog glass-surface" aria-labelledby="proof-dialog-title">
+    <div class="proof-dialog-head">
+      <h2 id="proof-dialog-title">Milestone Proof</h2>
+      <button type="button" class="proof-close glass-pill" id="proof-close-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="proof-dialog-grid" id="proof-dialog-grid"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
