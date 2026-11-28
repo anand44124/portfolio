@@ -34,7 +34,15 @@
     if (colorSchemeMeta) {
       colorSchemeMeta.setAttribute('content', scheme ?? 'light dark');
     }
+    const resolved = scheme === 'light' || scheme === 'dark' ? scheme : getSystemScheme();
+    const bgHex = resolved === 'dark' ? '#0b0e17' : '#eff2f8';
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.setAttribute('content', bgHex);
+    });
   };
+
+  // Sync browser status-bar theme-color on initial load
+  applyThemeMeta(getStoredScheme());
 
   themeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
