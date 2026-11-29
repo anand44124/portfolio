@@ -66,6 +66,11 @@ body {
   overflow-x: hidden;
 }
 
+html:has(body.intro-active),
+body.intro-active {
+  background-color: #05070e;
+}
+
 /* ===========================
    NETFLIX-STYLE CINEMATIC INTRO
    =========================== */

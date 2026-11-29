@@ -26,6 +26,7 @@
     if (!nxIntro) return;
     clearTimeout(introTimer);
     setStatusBarColor('#05070e');
+    document.body.classList.add('intro-active');
     nxIntro.classList.remove('is-done');
     // Restart CSS animations cleanly
     nxIntro.querySelectorAll('.nx-mark, .nx-letter, .nx-sub, .nx-ribbons').forEach((el) => {
@@ -34,6 +35,7 @@
       el.style.animation = '';
     });
     introTimer = setTimeout(() => {
+      document.body.classList.remove('intro-active');
       nxIntro.classList.add('is-done');
       applyThemeMeta(getStoredScheme());
     }, 1750);
@@ -47,11 +49,13 @@
     } catch {}
 
     if (prefersReducedMotion || seen || document.referrer.includes('resume.html')) {
+      document.body.classList.remove('intro-active');
       nxIntro.classList.add('is-done');
       applyThemeMeta(getStoredScheme());
     } else {
       setStatusBarColor('#05070e');
       introTimer = setTimeout(() => {
+        document.body.classList.remove('intro-active');
         nxIntro.classList.add('is-done');
         applyThemeMeta(getStoredScheme());
       }, 1750);
@@ -59,9 +63,12 @@
 
     nxIntro.addEventListener('click', () => {
       clearTimeout(introTimer);
+      document.body.classList.remove('intro-active');
       nxIntro.classList.add('is-done');
       applyThemeMeta(getStoredScheme());
     });
+  } else {
+    document.body.classList.remove('intro-active');
   }
 
   if (replayBtn) {
