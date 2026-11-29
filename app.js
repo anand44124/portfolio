@@ -1,4 +1,5 @@
 (() => {
+  const nxIntro = document.getElementById('nx-intro');
   const hero = document.getElementById('top');
   const rig = document.getElementById('badge-rig');
   const clip = document.getElementById('badge-clip');
@@ -14,6 +15,55 @@
   const themeButtons = document.querySelectorAll('[data-theme-toggle]');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===========================
+  // NETFLIX-STYLE INTRO DISMISS (ONCE PER SESSION + REPLAY)
+  // ===========================
+  const replayBtn = document.getElementById('replay-intro-btn');
+  let introTimer = null;
+
+  const playIntro = () => {
+    if (!nxIntro) return;
+    clearTimeout(introTimer);
+    nxIntro.classList.remove('is-done');
+    // Restart CSS animations cleanly
+    nxIntro.querySelectorAll('.nx-mark, .nx-letter, .nx-sub, .nx-ribbons').forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+    introTimer = setTimeout(() => {
+      nxIntro.classList.add('is-done');
+    }, 1750);
+  };
+
+  if (nxIntro) {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('avis_port_intro_seen') === '1';
+      sessionStorage.setItem('avis_port_intro_seen', '1');
+    } catch {}
+
+    if (prefersReducedMotion || seen || document.referrer.includes('resume.html')) {
+      nxIntro.classList.add('is-done');
+    } else {
+      introTimer = setTimeout(() => {
+        nxIntro.classList.add('is-done');
+      }, 1750);
+    }
+
+    nxIntro.addEventListener('click', () => {
+      clearTimeout(introTimer);
+      nxIntro.classList.add('is-done');
+    });
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      playIntro();
+    });
+  }
 
   // ===========================
   // DARK / LIGHT THEME TOGGLE

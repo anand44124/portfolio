@@ -30,9 +30,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
+  <!-- Netflix-style Cinematic Opening Intro -->
+  <div class="nx-intro" id="nx-intro" aria-hidden="true">
+    <div class="nx-ribbons">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nx-mark">
+      <span class="nx-letter">ANAND KUMAR</span>
+      <span class="nx-sub">AVI'S PORT</span>
+    </div>
+  </div>
+
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
   <!-- Ambient Liquid Glass Backdrop Orbs -->
@@ -422,7 +434,10 @@
 
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Anand Kumar &middot; Gwalior, India</p>
-    <a href="#top">Back to top &uarr;</a>
+    <div class="footer-links">
+      <button type="button" class="replay-intro-btn" id="replay-intro-btn">Replay Intro &#8634;</button>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
   </footer>
 
   <!-- On-Demand Proof / Certificate Lightbox Dialog -->
@@ -434,6 +449,6 @@
     <div class="proof-dialog-grid" id="proof-dialog-grid"></div>
   </dialog>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

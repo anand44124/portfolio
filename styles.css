@@ -66,6 +66,180 @@ body {
   overflow-x: hidden;
 }
 
+/* ===========================
+   NETFLIX-STYLE CINEMATIC INTRO
+   =========================== */
+.nx-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #05070e;
+  overflow: hidden;
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s ease;
+}
+
+.nx-intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nx-mark {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  text-align: center;
+  will-change: transform, opacity;
+  animation: nx-zoom 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.nx-letter {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7.6vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: linear-gradient(
+    110deg,
+    #3b82f6 0%,
+    #93c5fd 35%,
+    #ffffff 50%,
+    #93c5fd 65%,
+    #1d4ed8 100%
+  );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nx-sheen 1.25s cubic-bezier(0.25, 0.1, 0.25, 1) 0.25s forwards;
+}
+
+@keyframes nx-sheen {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.nx-sub {
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  color: #cbd5e1;
+  text-indent: 0.45em;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: nx-sub-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.nx-ribbons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 20%, transparent 75%);
+  will-change: transform, opacity;
+  animation: nx-ribbons-in 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.nx-ribbons span {
+  width: 2px;
+  height: 55vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.45) 35%,
+    rgba(191, 219, 254, 0.85) 50%,
+    rgba(59, 130, 246, 0.45) 65%,
+    transparent 100%
+  );
+}
+
+.nx-ribbons span:nth-child(even) {
+  width: 3px;
+  height: 68vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(37, 99, 235, 0.35) 30%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(37, 99, 235, 0.35) 70%,
+    transparent 100%
+  );
+}
+
+@keyframes nx-zoom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.88);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.9);
+  }
+}
+
+@keyframes nx-sub-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nx-ribbons-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.75, 0.85);
+  }
+  35% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  70% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1.5, 1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(2.8, 1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-intro {
+    display: none;
+  }
+}
+
 /* Visually hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
@@ -1347,6 +1521,27 @@ main {
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.replay-intro-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.replay-intro-btn:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 960px) {
