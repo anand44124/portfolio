@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#05070e" id="theme-color-meta">
   <script>
     try {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      if (sessionStorage.getItem('avis_port_intro_seen') === '1') {
+        var s = localStorage.getItem('color-scheme');
+        var isDark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.getElementById('theme-color-meta').content = isDark ? '#0b0e17' : '#eff2f8';
+      }
     } catch {}
   </script>
   <title>Anand Kumar | B.Tech CSE &amp; Aspiring Software Engineer</title>
@@ -14,7 +20,6 @@
   <link rel="apple-touch-icon" href="assets/avatar.jpg">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Avi's Port">
-  <meta name="theme-color" content="#eff2f8" id="theme-color-meta">
   <meta name="description" content="Portfolio of Anand Kumar — B.Tech CSE Student at Amity University Gwalior, Top 100 @ Startup Flight '25, builder of Gantavya Smart City.">
 
   <!-- Social Share Preview (Open Graph & Twitter) -->
@@ -449,6 +454,6 @@
     <div class="proof-dialog-grid" id="proof-dialog-grid"></div>
   </dialog>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

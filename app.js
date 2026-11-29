@@ -25,6 +25,7 @@
   const playIntro = () => {
     if (!nxIntro) return;
     clearTimeout(introTimer);
+    setStatusBarColor('#05070e');
     nxIntro.classList.remove('is-done');
     // Restart CSS animations cleanly
     nxIntro.querySelectorAll('.nx-mark, .nx-letter, .nx-sub, .nx-ribbons').forEach((el) => {
@@ -34,6 +35,7 @@
     });
     introTimer = setTimeout(() => {
       nxIntro.classList.add('is-done');
+      applyThemeMeta(getStoredScheme());
     }, 1750);
   };
 
@@ -46,15 +48,19 @@
 
     if (prefersReducedMotion || seen || document.referrer.includes('resume.html')) {
       nxIntro.classList.add('is-done');
+      applyThemeMeta(getStoredScheme());
     } else {
+      setStatusBarColor('#05070e');
       introTimer = setTimeout(() => {
         nxIntro.classList.add('is-done');
+        applyThemeMeta(getStoredScheme());
       }, 1750);
     }
 
     nxIntro.addEventListener('click', () => {
       clearTimeout(introTimer);
       nxIntro.classList.add('is-done');
+      applyThemeMeta(getStoredScheme());
     });
   }
 
@@ -80,20 +86,25 @@
     }
   };
 
+  const setStatusBarColor = (hex) => {
+    const themeMeta = document.getElementById('theme-color-meta');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', hex);
+    }
+  };
+
   const applyThemeMeta = (scheme) => {
     if (colorSchemeMeta) {
       colorSchemeMeta.setAttribute('content', scheme ?? 'light dark');
     }
     const resolved = scheme === 'light' || scheme === 'dark' ? scheme : getSystemScheme();
-    const bgHex = resolved === 'dark' ? '#0b0e17' : '#eff2f8';
-    const themeMeta = document.getElementById('theme-color-meta');
-    if (themeMeta) {
-      themeMeta.setAttribute('content', bgHex);
-    }
+    setStatusBarColor(resolved === 'dark' ? '#0b0e17' : '#eff2f8');
   };
 
-  // Sync browser status-bar theme-color on initial load
-  applyThemeMeta(getStoredScheme());
+  // Sync browser status-bar theme-color when intro is not active
+  if (!nxIntro || nxIntro.classList.contains('is-done')) {
+    applyThemeMeta(getStoredScheme());
+  }
 
   themeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
