@@ -1,5 +1,4 @@
 (() => {
-  const splash = document.getElementById('app-splash');
   const hero = document.getElementById('top');
   const rig = document.getElementById('badge-rig');
   const clip = document.getElementById('badge-clip');
@@ -73,13 +72,12 @@
   });
 
   // ===========================
-  // PENDULUM + SPRING PHYSICS (WITH OPENING BADGE DROP)
+  // PENDULUM + SPRING PHYSICS
   // ===========================
-  const skipSplash = prefersReducedMotion || document.referrer.includes('resume.html');
-  let x = skipSplash ? 0 : -14;
-  let y = skipSplash ? 0 : -240;
-  let vx = skipSplash ? 0 : 2.2;
-  let vy = skipSplash ? 0 : 12;
+  let x = 0;
+  let y = 0;
+  let vx = 0;
+  let vy = 0;
   let targetX = 0;
   let targetY = 0;
   let isDragging = false;
@@ -87,20 +85,6 @@
   let startPointerX = 0;
   let startPointerY = 0;
   const startTime = performance.now();
-
-  if (splash) {
-    if (skipSplash) {
-      splash.classList.add('is-done');
-      document.body.classList.add('is-entered');
-    } else {
-      setTimeout(() => {
-        splash.classList.add('is-done');
-        document.body.classList.add('is-entered');
-      }, 520);
-    }
-  } else {
-    document.body.classList.add('is-entered');
-  }
 
   const updateLanyard = () => {
     if (!hero || !clip || !lanyardLeft || !lanyardRight) return;
