@@ -132,6 +132,60 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-entered) .floating-nav {
+    opacity: 0;
+    translate: -50% -18px;
+  }
+
+  body.is-entered .floating-nav {
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+  }
+
+  body:not(.is-entered) .hero-top {
+    opacity: 0;
+    translate: 0px 14px;
+  }
+
+  body.is-entered .hero-top {
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+      translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+  }
+
+  body:not(.is-entered) .hero-wordmark {
+    opacity: 0;
+    translate: 0px 26px;
+  }
+
+  body.is-entered .hero-wordmark {
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+      translate 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+
+  body:not(.is-entered) .hero-character {
+    opacity: 0;
+    translate: -16px 12px;
+    scale: 0.94;
+  }
+
+  body.is-entered .hero-character {
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+      translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+      scale 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+  }
+
+  body:not(.is-entered) .scroll-cue {
+    opacity: 0;
+    translate: 0px 14px;
+  }
+
+  body.is-entered .scroll-cue {
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s,
+      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
+  }
+}
+
 /* Visually hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;

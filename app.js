@@ -91,11 +91,15 @@
   if (splash) {
     if (skipSplash) {
       splash.classList.add('is-done');
+      document.body.classList.add('is-entered');
     } else {
       setTimeout(() => {
         splash.classList.add('is-done');
+        document.body.classList.add('is-entered');
       }, 520);
     }
+  } else {
+    document.body.classList.add('is-entered');
   }
 
   const updateLanyard = () => {
