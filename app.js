@@ -17,6 +17,36 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ===========================
+  // DARK / LIGHT THEME HELPERS
+  // ===========================
+  const getSystemScheme = () =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+  const getStoredScheme = () => {
+    try {
+      const val = localStorage.getItem('color-scheme');
+      return val === 'light' || val === 'dark' ? val : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const setStatusBarColor = (hex) => {
+    const themeMeta = document.getElementById('theme-color-meta');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', hex);
+    }
+  };
+
+  const applyThemeMeta = (scheme) => {
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute('content', scheme ?? 'light dark');
+    }
+    const resolved = scheme === 'light' || scheme === 'dark' ? scheme : getSystemScheme();
+    setStatusBarColor(resolved === 'dark' ? '#0b0e17' : '#eff2f8');
+  };
+
+  // ===========================
   // NETFLIX-STYLE INTRO DISMISS (ONCE PER SESSION + REPLAY)
   // ===========================
   const replayBtn = document.getElementById('replay-intro-btn');
@@ -81,34 +111,6 @@
   // ===========================
   // DARK / LIGHT THEME TOGGLE
   // ===========================
-  const getSystemScheme = () =>
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-  const getStoredScheme = () => {
-    try {
-      const val = localStorage.getItem('color-scheme');
-      return val === 'light' || val === 'dark' ? val : null;
-    } catch {
-      return null;
-    }
-  };
-
-  const setStatusBarColor = (hex) => {
-    const themeMeta = document.getElementById('theme-color-meta');
-    if (themeMeta) {
-      themeMeta.setAttribute('content', hex);
-    }
-  };
-
-  const applyThemeMeta = (scheme) => {
-    if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute('content', scheme ?? 'light dark');
-    }
-    const resolved = scheme === 'light' || scheme === 'dark' ? scheme : getSystemScheme();
-    setStatusBarColor(resolved === 'dark' ? '#0b0e17' : '#eff2f8');
-  };
-
-  // Sync browser status-bar theme-color when intro is not active
   if (!nxIntro || nxIntro.classList.contains('is-done')) {
     applyThemeMeta(getStoredScheme());
   }
